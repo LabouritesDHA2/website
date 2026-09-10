@@ -1,63 +1,63 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.labourites.com/</loc>
+    <loc>https://labourites.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/about</loc>
+    <loc>https://labourites.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/gallery</loc>
+    <loc>https://labourites.com/gallery</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events-updates</loc>
+    <loc>https://labourites.com/events-updates</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events/young-minds-forum-hosts-client-acquisition-workshop-at-labourites</loc>
+    <loc>https://labourites.com/events/young-minds-forum-hosts-client-acquisition-workshop-at-labourites</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events/labourites-hosts-delulu-stand-up-comedy-show-by-rockbottom</loc>
+    <loc>https://labourites.com/events/labourites-hosts-delulu-stand-up-comedy-show-by-rockbottom</loc>
     <lastmod>2026-06-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events/eurasia-conducts-study-and-work-in-germany-session-at-labourites</loc>
+    <loc>https://labourites.com/events/eurasia-conducts-study-and-work-in-germany-session-at-labourites</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events/stand-up-comedy-night-hosted-by-labourites-coworking</loc>
+    <loc>https://labourites.com/events/stand-up-comedy-night-hosted-by-labourites-coworking</loc>
     <lastmod>2026-06-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events/labourites-signs-strategic-partnership-with-netmasters</loc>
+    <loc>https://labourites.com/events/labourites-signs-strategic-partnership-with-netmasters</loc>
     <lastmod>2026-05-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events/young-minds-forum-hosts-meetup-for-agency-owners-and-freelancers</loc>
+    <loc>https://labourites.com/events/young-minds-forum-hosts-meetup-for-agency-owners-and-freelancers</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.labourites.com/events/labourites-signs-mou-with-ymf-as-venue-partner</loc>
+    <loc>https://labourites.com/events/labourites-signs-mou-with-ymf-as-venue-partner</loc>
     <lastmod>2026-05-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
