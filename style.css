@@ -240,6 +240,15 @@ img {
 }
 
 .hero h1 {
+    display: block;
+    max-width: 850px;
+    margin: 0 0 18px;
+    color: var(--white);
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+    line-height: 1.08;
+}
+
+.hero-logo {
     display: none;
 }
 
@@ -252,7 +261,19 @@ img {
 
 .hero-contact-btn {
     margin-top: 24px;
-    display: none;
+    display: inline-flex;
+    margin-right: 18px;
+}
+
+.hero-pricing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 
@@ -301,6 +322,49 @@ img {
     line-height: 1.6;
 }
 
+.amenities-summary {
+    padding: 48px 0;
+    background: #f7f7f7;
+    text-align: center;
+    border-top: 3px solid var(--primary-color);
+}
+
+.amenities-summary h2 {
+    margin-bottom: 12px;
+    color: var(--primary-color);
+}
+
+.amenities-summary p {
+    color: var(--text-light);
+    margin-bottom: 24px;
+}
+
+.amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.amenities-list li {
+    padding: 10px 16px;
+    border: 1px solid #ead0d5;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.amenities-list li::before {
+    content: "✓";
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+
 /* Offerings Section */
 .offerings {
     position: relative;
@@ -308,6 +372,30 @@ img {
     padding: 60px 0;
     text-align: center;
     color: var(--white);
+}
+
+.virtual-office-offering {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    text-align: left;
+}
+
+.virtual-office-offering p {
+    color: var(--white);
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .virtual-office-offering {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
 }
 
 .offerings-bg-overlay {
@@ -933,6 +1021,15 @@ input:checked + .slider:before {
     grid-template-columns: repeat(4, 1fr);
     max-width: 1200px;
     gap: 24px;
+}
+
+.pricing-cards.pricing-single {
+    grid-template-columns: minmax(260px, 420px);
+    justify-content: center;
+}
+
+.virtual-office-pricing {
+    background: #fff;
 }
 
 .pricing-cards.four-cols .pricing-card {
