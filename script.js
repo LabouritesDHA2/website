@@ -163,3 +163,98 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+
+// Accessible homepage gallery slideshow
+document.addEventListener('DOMContentLoaded', () => {
+    const stage = document.querySelector('[data-hero-slideshow]');
+    if (!stage) return;
+
+    const layers = Array.from(stage.querySelectorAll('.hero-slide'));
+    const count = stage.querySelector('[data-slide-count]');
+    const toggle = stage.querySelector('[data-slide-toggle]');
+    const prev = stage.querySelector('[data-slide-prev]');
+    const next = stage.querySelector('[data-slide-next]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let slides = [];
+    let activeLayer = 0;
+    let activeIndex = 0;
+    let timer = null;
+    let manuallyPaused = false;
+    let pointerPaused = false;
+    let focusPaused = false;
+
+    const updateToggle = () => {
+        const running = Boolean(timer);
+        toggle.setAttribute('aria-pressed', String(!running));
+        toggle.setAttribute('aria-label', running ? 'Pause automatic photo rotation' : 'Start automatic photo rotation');
+        toggle.innerHTML = running
+            ? '<i class="fas fa-pause" aria-hidden="true"></i>'
+            : '<i class="fas fa-play" aria-hidden="true"></i>';
+    };
+
+    const stopRotation = () => {
+        if (timer) window.clearInterval(timer);
+        timer = null;
+        updateToggle();
+    };
+
+    const startRotation = () => {
+        stopRotation();
+        if (slides.length < 2 || manuallyPaused || pointerPaused || focusPaused || document.hidden) return;
+        if (reducedMotion.matches) return;
+        timer = window.setInterval(() => showSlide(activeIndex + 1), 6500);
+        updateToggle();
+    };
+
+    const showSlide = (requestedIndex) => {
+        if (slides.length < 2) return;
+        const newIndex = (requestedIndex + slides.length) % slides.length;
+        if (newIndex === activeIndex) return;
+        const incomingLayer = 1 - activeLayer;
+        const incoming = layers[incomingLayer];
+        const slide = slides[newIndex];
+        incoming.onload = () => {
+            incoming.classList.add('is-active');
+            layers[activeLayer].classList.remove('is-active');
+            activeLayer = incomingLayer;
+            activeIndex = newIndex;
+            count.textContent = `${activeIndex + 1} / ${slides.length}`;
+            incoming.onload = null;
+            const preload = new Image();
+            preload.src = slides[(activeIndex + 1) % slides.length].src;
+        };
+        incoming.onerror = () => { incoming.onload = null; incoming.onerror = null; };
+        incoming.src = slide.src;
+        incoming.alt = '';
+    };
+
+    fetch('/assets/gallery-images.json')
+        .then(response => { if (!response.ok) throw new Error('Gallery image list unavailable'); return response.json(); })
+        .then(items => {
+            slides = items.filter(item => item && typeof item.src === 'string');
+            if (slides.length < 2) return;
+            const firstSource = new URL(layers[0].getAttribute('src'), window.location.href).pathname;
+            const firstIndex = slides.findIndex(item => new URL(item.src, window.location.href).pathname === firstSource);
+            activeIndex = firstIndex >= 0 ? firstIndex : 0;
+            count.textContent = `${activeIndex + 1} / ${slides.length}`;
+            startRotation();
+        })
+        .catch(() => { stage.classList.add('slideshow-unavailable'); });
+
+    prev.addEventListener('click', () => { showSlide(activeIndex - 1); startRotation(); });
+    next.addEventListener('click', () => { showSlide(activeIndex + 1); startRotation(); });
+    toggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        if (manuallyPaused) stopRotation();
+        else startRotation();
+    });
+    stage.addEventListener('mouseenter', () => { pointerPaused = true; stopRotation(); });
+    stage.addEventListener('mouseleave', () => { pointerPaused = false; startRotation(); });
+    stage.addEventListener('focusin', () => { focusPaused = true; stopRotation(); });
+    stage.addEventListener('focusout', event => {
+        if (!stage.contains(event.relatedTarget)) { focusPaused = false; startRotation(); }
+    });
+    document.addEventListener('visibilitychange', () => document.hidden ? stopRotation() : startRotation());
+    reducedMotion.addEventListener?.('change', () => startRotation());
+});
