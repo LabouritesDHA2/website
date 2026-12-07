@@ -179,10 +179,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let slides = [];
     let activeLayer = 0;
     let activeIndex = 0;
+    let transitionId = 0;
     let timer = null;
-    let manuallyPaused = false;
-    let pointerPaused = false;
-    let focusPaused = false;
+    let manuallyPaused = reducedMotion.matches;
 
     const updateToggle = () => {
         const running = Boolean(timer);
@@ -201,8 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startRotation = () => {
         stopRotation();
-        if (slides.length < 2 || manuallyPaused || pointerPaused || focusPaused || document.hidden) return;
-        if (reducedMotion.matches) return;
+        if (slides.length < 2 || manuallyPaused || document.hidden) return;
         timer = window.setInterval(() => showSlide(activeIndex + 1), 6500);
         updateToggle();
     };
@@ -211,15 +209,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (slides.length < 2) return;
         const newIndex = (requestedIndex + slides.length) % slides.length;
         if (newIndex === activeIndex) return;
+        activeIndex = newIndex;
+        count.textContent = `${activeIndex + 1} / ${slides.length}`;
+        const thisTransition = ++transitionId;
         const incomingLayer = 1 - activeLayer;
         const incoming = layers[incomingLayer];
         const slide = slides[newIndex];
         incoming.onload = () => {
+            if (thisTransition !== transitionId) return;
             incoming.classList.add('is-active');
             layers[activeLayer].classList.remove('is-active');
             activeLayer = incomingLayer;
-            activeIndex = newIndex;
-            count.textContent = `${activeIndex + 1} / ${slides.length}`;
             incoming.onload = null;
             const preload = new Image();
             preload.src = slides[(activeIndex + 1) % slides.length].src;
@@ -248,12 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
         manuallyPaused = !manuallyPaused;
         if (manuallyPaused) stopRotation();
         else startRotation();
-    });
-    stage.addEventListener('mouseenter', () => { pointerPaused = true; stopRotation(); });
-    stage.addEventListener('mouseleave', () => { pointerPaused = false; startRotation(); });
-    stage.addEventListener('focusin', () => { focusPaused = true; stopRotation(); });
-    stage.addEventListener('focusout', event => {
-        if (!stage.contains(event.relatedTarget)) { focusPaused = false; startRotation(); }
     });
     document.addEventListener('visibilitychange', () => document.hidden ? stopRotation() : startRotation());
     reducedMotion.addEventListener?.('change', () => startRotation());
