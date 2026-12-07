@@ -1639,44 +1639,6 @@ input:checked + .slider:before {
 
 .home-refresh .hero-slide.is-active { opacity: 1; }
 
-.home-refresh .hero-slideshow-controls {
-    position: absolute;
-    z-index: 2;
-    right: 16px;
-    bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px;
-    border: 1px solid rgba(255,255,255,.24);
-    border-radius: 999px;
-    background: rgba(28, 19, 21, .72);
-    color: #fff;
-    backdrop-filter: blur(12px);
-}
-
-.home-refresh .hero-slideshow-controls button {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-}
-
-.home-refresh .hero-slideshow-controls button:hover,
-.home-refresh .hero-slideshow-controls button:focus-visible { background: rgba(255,255,255,.18); }
-
-.home-refresh .hero-slideshow-controls span {
-    min-width: 48px;
-    text-align: center;
-    font-size: .78rem;
-    font-variant-numeric: tabular-nums;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .home-refresh .hero-slide { transition: none; }
 }
