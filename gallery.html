@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery — Labourites Co-Working Space</title>
-    <meta name="description" content="Explore Labourites coworking space in DHA Phase 2, Islamabad. View our hot desks, meeting rooms, event hall, café and more.">
+    <title>Workspace Gallery in Islamabad | Labourites</title>
+    <meta name="description" content="Browse photos of Labourites coworking desks, private offices, conference rooms, Studio 68 and the café in DHA Phase 2, Islamabad.">
     <link rel="canonical" href="https://labourites.com/gallery">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Labourites">
-    <meta property="og:title" content="Gallery — Labourites Co-Working Space">
-    <meta property="og:description" content="Explore Labourites coworking space in DHA Phase 2, Islamabad. View our hot desks, meeting rooms, event hall, café and more.">
+    <meta property="og:title" content="Workspace Gallery in Islamabad | Labourites">
+    <meta property="og:description" content="Browse photos of Labourites coworking desks, private offices, conference rooms, Studio 68 and the café in DHA Phase 2, Islamabad.">
     <meta property="og:url" content="https://labourites.com/gallery">
     <meta property="og:image" content="https://labourites.com/assets/images/hero-bg.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="design-refresh.css?v=2">
     <link rel="icon" type="image/png" href="assets/images/Capture.PNG">
     <script type="application/ld+json">
     {
@@ -54,12 +55,11 @@
         <div class="nav-container">
             <a href="/" class="logo">LABOURITES</a>
             <ul class="nav-links">
-                <li><a href="/#offerings">Our Offerings</a></li>
-                <li><a href="/about">About Us</a></li>
-                <li><a href="/gallery" class="active-link">Gallery</a></li>
-                <li><a href="/events-updates">Events &amp; Updates</a></li>
+                <li><a href="/#offerings">Spaces</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/gallery" aria-current="page" class="active">Gallery</a></li>
                 <li><a href="/#pricing">Pricing</a></li>
-                <li><a href="/#faq">FAQ</a></li>
+                <li><a href="/events-updates">Events</a></li>
             </ul>
             <a href="/#contact" class="btn btn-outline">Contact us</a>
             <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
@@ -78,14 +78,18 @@
                 <span>Gallery</span>
                 <span class="hero-tag">A Glimpse Into LABOURITES</span>
             </nav>
-            <h1>The <span>Gallery</span></h1>
-            <p>Explore our thoughtfully designed spaces where productivity meets comfort, collaboration and innovation. Every corner of LABOURITES reflects a premium work culture built for modern professionals.</p>
+            <h1>Labourites Gallery</h1>
+            <p>See our coworking desks, private offices, meeting rooms and event hall in DHA Phase 2, Islamabad.</p>
         </div>
         <div class="gp-hero-watermark">68</div>
     </header>
 
+    <nav class="gallery-jump refresh-container" aria-label="Gallery categories">
+        <a href="#coworking">Coworking</a><a href="#private">Private offices</a><a href="#meetings">Meeting rooms</a><a href="#events">Event hall</a><a href="#lounge">Café &amp; lounge</a><a href="#reception">Reception</a>
+    </nav>
+
     <!-- ===== Coworking ===== -->
-    <section class="gp-section" data-category="coworking">
+    <section class="gp-section" id="coworking" data-category="coworking">
         <div class="container gp-section-row">
             <aside class="gp-side">
                 <span class="gp-side-num">01</span>
@@ -140,7 +144,7 @@
     </section>
 
     <!-- ===== Private Offices ===== -->
-    <section class="gp-section gp-section-tinted" data-category="private">
+    <section class="gp-section gp-section-tinted" id="private" data-category="private">
         <div class="container gp-section-row gp-row-reverse">
             <aside class="gp-side">
                 <span class="gp-side-num">02</span>
@@ -183,7 +187,7 @@
     </section>
 
     <!-- ===== Meeting Rooms ===== -->
-    <section class="gp-section" data-category="meetings">
+    <section class="gp-section" id="meetings" data-category="meetings">
         <div class="container gp-section-row">
             <aside class="gp-side">
                 <span class="gp-side-num">03</span>
@@ -226,7 +230,7 @@
     </section>
 
     <!-- ===== Event Hall ===== -->
-    <section class="gp-section gp-section-tinted" data-category="events">
+    <section class="gp-section gp-section-tinted" id="events" data-category="events">
         <div class="container gp-section-row gp-row-reverse">
             <aside class="gp-side">
                 <span class="gp-side-num">04</span>
@@ -260,7 +264,7 @@
     </section>
 
     <!-- ===== Café 68 & AraamGah ===== -->
-    <section class="gp-section" data-category="lounge">
+    <section class="gp-section" id="lounge" data-category="lounge">
         <div class="container gp-section-row">
             <aside class="gp-side">
                 <span class="gp-side-num">05</span>
@@ -300,7 +304,7 @@
     </section>
 
     <!-- ===== Reception ===== -->
-    <section class="gp-section gp-section-tinted" data-category="reception">
+    <section class="gp-section gp-section-tinted" id="reception" data-category="reception">
         <div class="container gp-section-row gp-row-reverse">
             <aside class="gp-side">
                 <span class="gp-side-num">06</span>
@@ -354,23 +358,13 @@
         </div>
     </section>
 
-    <!-- Closing CTA -->
-    <section class="gp-cta">
-        <div class="container">
-            <div class="gp-cta-card">
-                <span class="section-tag light"><i class="fas fa-quote-left"></i> Why LABOURITES</span>
-                <h2>More than a workspace — <br><span class="accent">a place where ideas grow.</span></h2>
-                <p>LABOURITES is where ideas grow, businesses scale and communities connect. Come experience it for yourself.</p>
-                <div class="gp-cta-buttons">
-                    <a href="/#contact" class="btn-cta-light">Book a Tour <i class="fas fa-arrow-right"></i></a>
-                    <a href="/about" class="btn-cta-ghost">Learn About Us</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="refresh-facilities"><div class="refresh-container">
+        <h2>See the space in person</h2><p>Book a tour of Labourites in DHA Phase 2.</p>
+        <a href="/#contact" class="refresh-link">Book a tour ↗</a>
+    </div></section>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery photo viewer" aria-hidden="true">
         <button class="lb-close" aria-label="Close"><i class="fas fa-times"></i></button>
         <button class="lb-nav lb-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
         <button class="lb-nav lb-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
@@ -385,6 +379,7 @@
     <footer class="footer">
         <div class="footer-col">
             <h3 class="logo-text">LABOURITES</h3>
+            <p><a href="/#faq" class="social-link">Frequently asked questions</a></p>
             <p>Premium coworking, private offices and virtual office packages in DHA Phase 2, Islamabad.</p>
         </div>
         <div class="footer-col">
@@ -408,88 +403,84 @@
         <p>Copyright © 2026 LABOURITES.</p>
     </div>
 
-    <script src="script.js?v=20261207"></script>
+    <script src="script.js?v=20261223"></script>
     <script>
-        // Limit each grid to 3 visible tiles; mark 3rd tile with "+N" if there are more
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.gp-grid').forEach(grid => {
-                const tiles = Array.from(grid.querySelectorAll('.gp-tile'));
-                if (tiles.length <= 3) return;
-
-                // Hide tiles 4 and onward
-                tiles.slice(3).forEach(t => t.style.display = 'none');
-
-                // Add +N overlay to the 3rd tile (index 2)
-                const thirdTile = tiles[2];
-                const extraCount = tiles.length - 3;
-                thirdTile.classList.add('gp-tile-more');
-                const countDiv = document.createElement('div');
-                countDiv.className = 'gp-more-count';
-                countDiv.innerHTML = '<strong>+' + extraCount + '</strong><span>More Photos</span>';
-                thirdTile.appendChild(countDiv);
+    document.addEventListener('DOMContentLoaded', () => {
+        const items = Array.from(document.querySelectorAll('.gp-tile'));
+        const lb = document.getElementById('lightbox');
+        const image = document.getElementById('lb-image');
+        const caption = document.getElementById('lb-caption');
+        const counter = document.getElementById('lb-counter');
+        const close = lb.querySelector('.lb-close');
+        const prev = lb.querySelector('.lb-prev');
+        const next = lb.querySelector('.lb-next');
+        let current = 0, opener = null;
+        function show(index) {
+            current = (index + items.length) % items.length;
+            const photo = items[current].querySelector('img');
+            image.src = photo.src;
+            image.alt = photo.alt;
+            caption.textContent = photo.alt;
+            counter.textContent = (current + 1) + ' / ' + items.length;
+        }
+        function open(index, tile) {
+            opener = tile;
+            show(index);
+            lb.classList.add('active');
+            lb.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            close.focus();
+        }
+        function dismiss() {
+            lb.classList.remove('active');
+            lb.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (opener) opener.focus();
+        }
+        items.forEach((tile, index) => {
+            const photo = tile.querySelector('img');
+            tile.tabIndex = 0;
+            tile.setAttribute('role', 'button');
+            tile.setAttribute('aria-label', 'View ' + photo.alt);
+            tile.addEventListener('click', () => open(index, tile));
+            tile.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(index, tile); }
             });
         });
-
-        // Lightbox
-        document.addEventListener('DOMContentLoaded', () => {
-            const items = Array.from(document.querySelectorAll('.gp-tile'));
-            const lb = document.getElementById('lightbox');
-            const lbImg = document.getElementById('lb-image');
-            const lbCap = document.getElementById('lb-caption');
-            const lbCounter = document.getElementById('lb-counter');
-            const closeBtn = lb.querySelector('.lb-close');
-            const prevBtn = lb.querySelector('.lb-prev');
-            const nextBtn = lb.querySelector('.lb-next');
-            let currentIndex = 0;
-
-            const open = (idx) => {
-                currentIndex = idx;
-                const item = items[idx];
-                const img = item.querySelector('img');
-                const cap = item.querySelector('figcaption');
-                lbImg.src = img.src;
-                lbImg.alt = img.alt || '';
-                lbCap.textContent = cap ? cap.textContent : '';
-                lbCounter.textContent = (idx + 1) + ' / ' + items.length;
-                lb.classList.add('active');
-                lb.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-            };
-            const close = () => {
-                lb.classList.remove('active');
-                lb.setAttribute('aria-hidden', 'true');
-                document.body.style.overflow = '';
-            };
-            const next = () => open((currentIndex + 1) % items.length);
-            const prev = () => open((currentIndex - 1 + items.length) % items.length);
-
-            items.forEach((item, idx) => {
-                item.addEventListener('click', () => {
-                    // If this is a "+N" tile, jump to the first hidden image (index 3 within its section)
-                    if (item.classList.contains('gp-tile-more')) {
-                        // The first hidden tile is the next sibling within the same grid
-                        const grid = item.closest('.gp-grid');
-                        const allInGrid = Array.from(grid.querySelectorAll('.gp-tile'));
-                        const hiddenStart = allInGrid[3]; // 4th tile in this grid
-                        if (hiddenStart) {
-                            const targetIdx = items.indexOf(hiddenStart);
-                            if (targetIdx !== -1) return open(targetIdx);
-                        }
-                    }
-                    open(idx);
-                });
-            });
-            closeBtn.addEventListener('click', close);
-            nextBtn.addEventListener('click', (e) => { e.stopPropagation(); next(); });
-            prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prev(); });
-            lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
-            document.addEventListener('keydown', (e) => {
-                if (!lb.classList.contains('active')) return;
-                if (e.key === 'Escape') close();
-                if (e.key === 'ArrowRight') next();
-                if (e.key === 'ArrowLeft') prev();
+        document.querySelectorAll('.gp-grid').forEach(grid => {
+            const tiles = Array.from(grid.querySelectorAll('.gp-tile'));
+            if (tiles.length <= 3) return;
+            const button = document.createElement('button');
+            button.className = 'gp-view-more';
+            button.type = 'button';
+            button.textContent = 'Show all ' + tiles.length + ' photos';
+            button.setAttribute('aria-expanded', 'false');
+            tiles.slice(3).forEach(tile => tile.hidden = true);
+            grid.after(button);
+            button.addEventListener('click', () => {
+                const expanded = button.getAttribute('aria-expanded') === 'true';
+                tiles.slice(3).forEach(tile => tile.hidden = expanded);
+                button.setAttribute('aria-expanded', String(!expanded));
+                button.textContent = expanded ? 'Show all ' + tiles.length + ' photos' : 'Show fewer photos';
             });
         });
+        close.addEventListener('click', dismiss);
+        prev.addEventListener('click', () => show(current - 1));
+        next.addEventListener('click', () => show(current + 1));
+        lb.addEventListener('click', e => { if (e.target === lb) dismiss(); });
+        document.addEventListener('keydown', e => {
+            if (!lb.classList.contains('active')) return;
+            if (e.key === 'Escape') dismiss();
+            if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+            if (e.key === 'Tab') {
+                const controls = [close, prev, next];
+                const i = controls.indexOf(document.activeElement);
+                e.preventDefault();
+                controls[(i + (e.shiftKey ? 2 : 1)) % 3].focus();
+            }
+        });
+    });
     </script>
 </body>
 

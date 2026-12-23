@@ -1,6 +1,7 @@
 // Add background to navbar on scroll
 window.addEventListener('scroll', () => {
     const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
     if (window.scrollY > 50) {
         navbar.classList.add('scrolled');
     } else {
@@ -31,14 +32,6 @@ if (pricingSwitch) {
     });
 }
 
-/*
- * Supabase client is provided by js/supabaseClient.js (loaded before this file).
- * That file defines the global `supabaseClient`. We reference it here so we
- * don't duplicate the config in two places.
- */
-if (typeof supabaseClient === 'undefined' || !supabaseClient) {
-    console.error('supabaseClient not found. Ensure js/supabaseClient.js is loaded before script.js');
-}
 
 // Form Submission Logic
 document.addEventListener('DOMContentLoaded', () => {
@@ -182,9 +175,10 @@ document.addEventListener('DOMContentLoaded', () => {
         timer = null;
     };
 
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const startRotation = () => {
         stopRotation();
-        if (slides.length < 2 || document.hidden) return;
+        if (slides.length < 2 || document.hidden || motionPreference.matches) return;
         timer = window.setInterval(() => showSlide(activeIndex + 1), 2000);
     };
 
@@ -224,4 +218,17 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(() => { stage.classList.add('slideshow-unavailable'); });
 
     document.addEventListener('visibilitychange', () => document.hidden ? stopRotation() : startRotation());
+    motionPreference.addEventListener('change', () => motionPreference.matches ? stopRotation() : startRotation());
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+        const select = document.querySelector('#contact select');
+        if (select) select.value = link.dataset.service;
+    }));
+    document.querySelectorAll('[data-pricing="office"]').forEach(link => link.addEventListener('click', () => {
+        const toggle = document.getElementById('pricing-switch');
+        if (toggle && !toggle.checked) { toggle.checked = true; toggle.dispatchEvent(new Event('change')); }
+    }));
 });
